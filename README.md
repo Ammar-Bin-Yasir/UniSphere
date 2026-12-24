@@ -1,5 +1,6 @@
 # UniSphere
-A University Society Management System
+---
+A University Society Management System .
 
 UniSphere helps students discover campus events, register for activities and track payments. Society organizers manage events and participants. The university administrator manages society access and publication approvals.
 
