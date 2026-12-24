@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% from "macros.html" import status,decision %}
+{% block body %}<a href="{{'/participants/'~r.eid if review else '/registrations'}}">← {{'Participants' if review else 'My registrations'}}</a>
+<h1>{{r.title}}</h1><section>{{status(r.status)}} Registration #{{r.id}}
+{% if r.deleted %}<p>{{status('Deleted')}} Event deleted · Read-only history</p>{% endif %}
+{% if review %}<h2>{{r.name}}</h2><p>{{r.roll}} · {{r.email}}</p>{% endif %}
+<p>{{r.society}} · {{r.starts|date}} PKT · {{r.venue}}</p>
+<p>{{r.selections or 'Standard registration'}} · {{r.total|money}} {{r.method or ''}}</p>
+{% if r.note %}<p>Rejection note · {{r.note}}</p>{% endif %}
+{% if r.reviewed %}<p>{{r.receiver}} · {{r.reviewed}} UTC</p>{% endif %}
+{% if review and r.status=='Awaiting Verification' and not r.deleted %}
+<a href="/proof/{{r.id}}" target="_blank" rel="noopener"><img class="proof" alt="Open payment screenshot" src="/proof/{{r.id}}"></a>
+{{decision('payment','/review/'~r.id)}}
+{% elif not review %}<h3>Participant instructions</h3><p class="copy">{{r.instructions}}</p>
+{% if not r.deleted and r.status=='Confirmed' and r.link %}<a class="btn" href="{{r.link}}" target="_blank" rel="noopener noreferrer">Join participant group ↗</a>
+{% elif not r.deleted and r.status=='Rejected' and r.starts>now %}<a href="/event/{{r.eid}}">Check registration availability →</a>{% endif %}
+<p>Society contact · {{r.contact}}</p>{% endif %}</section>{% endblock %}

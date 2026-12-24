@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block body %}<a href="/organizer/{{s.id}}">← {{s.name}}</a><h1>Create event</h1>
+<section><form id="create" method="post">
+<div class="grid"><label>Title<input name="title" required maxlength="150"></label><label>Venue<input name="venue" required maxlength="250"></label>
+<label>Event date and time (PKT)<input type="datetime-local" name="starts" required></label>
+<label>Registration mode<select name="mode"><option>Open</option><option>Standard</option><option>Category</option></select></label></div>
+<label>Description<textarea required name="description" maxlength="4000"></textarea></label>
+<fieldset id="enroll"><div class="grid"><label>Registration deadline (PKT)<input name="deadline" type="datetime-local" required></label>
+<label>Overall capacity<input name="capacity" placeholder="Unlimited" type="number" min="1"></label>
+<label id="standard">Fee (PKR)<input type="number" name="fee" value="0" min="0" step=".01" required></label>
+<label>Group link (optional, confirmed only)<input type="url" name="link" placeholder="https://"></label></div>
+<fieldset id="categories"><h3>Categories</h3><label><input name="multi" type="checkbox"> Allow multiple selections</label>
+<template id="cat"><div class="filters"><label>Category<input name="category" required maxlength="100"></label><label>Fee (PKR)<input type="number" step=".01" min="0" name="price" value="0" required></label><label>Places<input name="limit" type="number" min="1" placeholder="Unlimited"></label><button type="button" class="danger">Remove</button></div></template>
+<button id="add" class="plain" type="button">+ Add category</button></fieldset>
+<label id="transfer">Digital transfer instructions<textarea name="transfer" required maxlength="1500" placeholder="How to pay the society externally"></textarea></label>
+</fieldset>
+<label>Participant instructions<textarea required name="instructions" maxlength="2500"></textarea></label>
+<button type="button" id="preview">Review event →</button>
+<dialog><h2>Review submission</h2><p class="copy"></p><div class="actions"><button type="button" class="plain" data-close>Back to edit</button><button>Submit for approval</button></div></dialog>
+</form></section>{% endblock %}

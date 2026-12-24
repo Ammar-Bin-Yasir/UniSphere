@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block body %}<h1>My profile</h1><section class="narrow"><h2>{{g.user.name}}</h2>
+<p>{{g.user.roll}} · {{g.user.email}}</p><form method="post"><label>Display name<input name="display_name" required minlength="2" maxlength="100" value="{{g.user.display}}"></label><button>Save changes</button></form></section>{% endblock %}

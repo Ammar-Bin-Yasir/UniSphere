@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% from "macros.html" import summary %}
+{% block body %}<a href="{{'/participants/'~e.id if direct else '/'}}">← {{'Participants' if direct else 'All events'}}</a>
+<h1>{{'Cash entry · ' if direct}}{{e.title}}</h1>
+<section><a href="/societies/{{e.sid}}">{{e.society}} →</a>{{summary(e,cats)}}
+{% if e.mode=='Open' %}<h3>Attendance instructions</h3><p class="copy">{{e.instructions}}</p>
+{% elif existing %}<p><a href="/registrations/{{existing.id}}">View your registration →</a></p>
+{% elif e.deadline<=now %}<p>Registration has closed.</p>
+{% elif e.cap and e.cap<=e.occupied %}<p>This event is full.</p>
+{% else %}
+<form id="register" method="post" action="/register/{{e.id}}">
+<fieldset id="options">{% if direct %}<input type="hidden" name="direct" value="1"><label>Student roll number or email<input name="identity" required></label>{% endif %}
+{% for c in cats %}<label><input type="{{'checkbox' if e.multi else 'radio'}}" name="choice" value="{{c.id}}" data-price="{{c.fee}}" {{'disabled' if c.cap and c.cap<=c.occupied}}> {{c.name}} · {{c.fee|money}}</label>{% endfor %}
+<p id="total" data-base="{{e.fee}}"></p><button name="method" value="Quote">Review registration →</button></fieldset>
+<fieldset id="checkout" hidden disabled><h3 id="quote"></h3><input type="hidden" name="amount">
+<button type="button" class="plain" id="back">← Change selection</button>
+{% if not direct %}<button name="method" value="Free" id="free">Confirm free registration</button>
+<fieldset id="digital"><h3>Digital transfer</h3><p>Transfer the exact fee outside UniSphere, then attach your screenshot for manual review.</p><p class="copy">{{e.transfer}}</p>
+<label>PNG or JPEG · up to 5 MiB<input type="file" name="proof" accept="image/png,image/jpeg"></label>
+<button name="method" value="Digital">Submit payment evidence</button></fieldset>{% endif %}
+<div id="cash"><h3>Cash payment</h3>{% if receivers %}<button type="button" id="authorize">Authorize with receiving organizer</button>
+<dialog><h2>Organizer authorization</h2><p id="receipt"></p>
+<label>Receiving organizer<select name="receiver" required><option value="">Select your account</option>{% for u in receivers %}<option value="{{u.id}}">{{u.name}} · #{{u.id}}</option>{% endfor %}</select></label>
+<label>Organizer password<input type="password" name="password" autocomplete="off" required></label>
+<label><input type="checkbox" name="received" required> I received the exact cash amount shown above.</label>
+<div class="actions"><button type="button" class="plain" data-close>Cancel</button><button name="method" value="Cash">Confirm cash received</button></div></dialog>
+{% else %}<p>No receiving organizer is assigned. Contact the society.</p>{% endif %}</div></fieldset>
+</form>
+<p class="hint">Already paid but registration failed? Contact {{e.contact}} before paying again. Payments and refunds are handled outside UniSphere.</p>
+{% endif %}{% if direct %}<a href="/participants/{{e.id}}">Cancel cash entry</a>{% endif %}</section>{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% from "macros.html" import status,societyform %}
+{% block body %}<h1>Organizer dashboard</h1><div class="actions">{% for a in g.societies %}<a class="{{'btn' if s.id==a.id}}" href="/organizer/{{a.id}}">{{a.name}}</a>{% endfor %}</div>
+<details class="panel"><summary>Edit society profile</summary>{{societyform(s)}}</details>
+<div class="line"><h2>My society events</h2><a class="btn" href="/new/{{s.id}}">+ Create event</a></div>
+{% for e in events %}<section><div class="line"><h3><a href="/manage/{{e.id}}">{{e.title}} →</a></h3>{{status('Deleted' if e.deleted else e.status)}}</div>
+<p>{{e.starts|date}} · {{e.mode}} · {{e.organizer}}</p>
+{% if e.mode!='Open' %}<div class="actions"><a href="/participants/{{e.id}}">Participant records ({{e.occupied}} active)</a>
+{% if not e.deleted and e.waiting %}<a href="/participants/{{e.id}}?status=Awaiting+Verification">{{e.waiting}} pending payments →</a>{% endif %}</div>{% endif %}</section>
+{% else %}<p>No events yet. Create one for administrator review.</p>{% endfor %}{% endblock %}

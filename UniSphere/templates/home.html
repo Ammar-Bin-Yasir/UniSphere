@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "macros.html" import seats %}
+{% block body %}<h1>Discover events</h1>
+<form class="filters"><label>Event title<input type="search" name="q" placeholder="Search events" value="{{request.args.get('q','')}}"></label>
+<label>Date<input type="date" name="date" value="{{request.args.get('date','')}}"></label>
+<label>Society<select name="sid"><option value="">All societies</option>{% for s in societies %}<option value="{{s.id}}" {{'selected' if request.args.get('sid')==s.id|string}}>{{s.name}}</option>{% endfor %}</select></label>
+<label>Event type<select name="mode"><option value="">All types</option>{% for m in ['Open','Standard','Category'] %}<option {{'selected' if request.args.get('mode')==m}}>{{m}}</option>{% endfor %}</select></label><button>Search</button><a href="/">Clear</a></form>
+<div class="grid">{% for e in events %}
+<a class="ticket" href="/event/{{e.id}}"><div class="poster p{{e.id%4}}"><span>{{e.mode}}</span></div>
+<div><small>{{e.society}}</small><h2>{{e.title}}</h2><p>{{e.starts|date}} PKT<br>{{e.venue}}</p>
+<div class="line"><b>{{'Walk in' if e.mode=='Open' else 'Closed' if now>=e.deadline else 'Full' if e.cap and e.cap<=e.occupied else ('From ' + (e.cheapest|money)) if e.mode=='Category' else e.fee|money}}</b><strong>View details →</strong></div></div></a>
+{% else %}<section><h2>No upcoming events found</h2><a href="/societies">Explore campus societies →</a></section>{% endfor %}</div>{% endblock %}

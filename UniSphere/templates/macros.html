@@ -1,0 +1,22 @@
+{% macro status(value) %}<span class="state {{value.split()[0]}}">{{value}}</span>{% endmacro %}
+{% macro seats(c) %}{{(c.cap-c.occupied)|string+' places left' if c.cap else 'Unlimited places'}}{% endmacro %}
+{% macro summary(e,cats) %}
+<p class="leadline">{{e.starts|date}} PKT · {{e.venue}}</p><p class="copy">{{e.description}}</p>
+<h3>{{e.mode}}{{' registration' if e.mode!='Open' else ' attendance'}}</h3>
+{% if e.mode=='Open' %}<p>No registration required. Attend directly.</p>
+{% else %}<p>{{seats(e)}} · Register before {{e.deadline|date}} PKT</p>
+{% if cats %}<p>{{'Choose one or more categories' if e.multi else 'Choose one category'}}</p>
+{% for c in cats %}<div class="line"><b>{{c.name}}</b><span>{{c.fee|money}} · {{seats(c)}}</span></div>{% endfor %}
+{% else %}<b>{{e.fee|money}}</b>{% endif %}{% endif %}
+{% endmacro %}
+{% macro societyform(s,admin=False) %}
+<form method="post" action="/society/{{s.id if s else 0}}">
+{% if admin %}<label>Official name<input name="name" required value="{{s.name if s}}"></label>{% endif %}
+<label>Description<textarea name="description" required maxlength="3000">{{s.description if s}}</textarea></label>
+<label>Contact email<input type="email" name="email" required value="{{s.email if s}}"></label><button>{{'Save profile' if s else 'Create society'}}</button></form>
+{% endmacro %}
+{% macro decision(label,path) %}
+<form method="post" action="{{path}}"><label>Rejection note (optional)<textarea maxlength="500" name="note"></textarea></label>
+<div class="actions"><button name="decision" value="Approved">Approve {{label}}</button><button class="danger" name="decision" value="Rejected">Reject {{label}}</button></div></form>
+{% endmacro %}
+

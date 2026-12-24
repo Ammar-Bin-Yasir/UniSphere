@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}
+{% if s %}<a href="/societies">← Societies</a><h1>{{s.name}}</h1><section><p class="copy">{{s.description}}</p><p><a href="mailto:{{s.email}}">{{s.email}}</a></p><a class="btn" href="/?sid={{s.id}}">View upcoming events</a></section>
+{% else %}<h1>Societies</h1><div class="grid">{% for item in societies %}<section><h2><a href="/societies/{{item.id}}">{{item.name}} →</a></h2><p>{{item.description|truncate(155)}}</p>{{item.email}}</section>{% else %}<p>No societies have been added yet.</p>{% endfor %}</div>{% endif %}{% endblock %}

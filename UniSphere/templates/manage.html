@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% from "macros.html" import status,summary,decision %}
+{% block body %}<a href="{{'/admin/queue' if g.user.admin else '/organizer/'~e.sid}}">← Back to {{'approvals' if g.user.admin else 'dashboard'}}</a>
+<h1>{{e.title}}</h1><section>{{status('Deleted' if e.deleted else e.status)}} {{e.society}} · Submitted by {{e.organizer}}
+{% if e.deleted %}<p>Previous status · {{e.status}}</p>{% endif %}{% if e.note %}<p>Decision note · {{e.note}}</p>{% endif %}
+{{summary(e,cats)}}<h3>Participant instructions</h3><p class="copy">{{e.instructions}}</p>{% if e.transfer %}<h3>Transfer instructions</h3><p class="copy">{{e.transfer}}</p>{% endif %}
+{% if e.link %}<p>Group link configured for confirmed participants.</p>{% endif %}
+{% if g.user.admin and e.status=='Pending' and not e.deleted %}{{decision('publication','/decision/'~e.id)}}{% endif %}
+{% if not g.user.admin and e.mode!='Open' %}<a href="/participants/{{e.id}}">View participant records →</a>{% endif %}</section>
+{% if owner and not e.deleted %}<details class="panel"><summary>Correct event text</summary>
+<form method="post" action="/manage/{{e.id}}/correct" data-confirm="Save these text corrections without changing publication status?">
+<label>Title<input name="title" required value="{{e.title}}"></label>
+<label>Description<textarea name="description" required>{{e.description}}</textarea></label>
+<label>Participant instructions<textarea name="instructions" required>{{e.instructions}}</textarea></label>
+<label><input type="checkbox" name="confirm" required> These corrections preserve the original meaning.</label><button>Save corrections</button></form></details>
+<section><h3>Delete or replace event</h3><p>For changes to dates, fees, venue or other terms, delete this event and submit a new one. Existing records become read-only.</p>
+<form method="post" action="/manage/{{e.id}}/delete" data-confirm="Delete {{e.title}}? This permanently stops registrations and payment reviews.">
+<button class="danger" name="confirm" value="{{e.id}}">Delete event</button></form></section>
+{% elif owner %}<a class="btn" href="/new/{{e.sid}}">Create replacement</a>{% endif %}{% endblock %}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="csrf" content="{{session.csrf}}">
+<title>{% block title %}Campus events{% endblock %} · UniSphere</title>
+<link rel="stylesheet" href="/static/bootstrap.min.css"><link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script></head>
+<body class="{{'guest' if not g.user}}">
+{% macro brand() %}<a class="brand" href="/"><span class="orbit"></span>UniSphere</a>{% endmacro %}
+{% if g.user %}
+<header>{{brand()}}
+<details class="account"><summary><span class="avatar">{{g.user.display[0]}}</span> {{'Account' if g.user.admin else 'Profile'}}</summary>
+<div><strong>{{g.user.display}}</strong>{% if not g.user.admin %}<a href="/profile">My profile</a>{% endif %}
+<form method="post" action="/logout"><button class="plain">Log out</button></form></div></details></header>
+<div class="layout"><nav aria-label="Main">
+{% set links=[('/admin','Dashboard'),('/admin/queue','Event approvals'),('/admin/societies','Societies'),('/admin/access','Organizer access')] if g.user.admin else [('/','Home'),('/societies','Societies'),('/registrations','My registrations')] %}
+{% for href,label in links %}<a href="{{href}}" class="{{'active' if request.path==href}}">{{label}}</a>{% endfor %}
+{% if g.societies %}<a class="org {{'active' if request.path.startswith('/organizer')}}" href="/organizer">Organizer dashboard</a>{% endif %}
+</nav>
+{% endif %}
+<main>{% for msg in get_flashed_messages() %}<div class="notice" role="status">{{msg}}</div>{% endfor %}
+{% block body %}{% endblock %}</main>
+{% if g.user %}</div>{% endif %}
+<noscript>Enable JavaScript to use UniSphere forms.</noscript></body></html>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}{{'Sign up' if signup else 'Sign in'}}{% endblock %}
+{% block body %}<div class="auth"><aside>{{brand()}}<div><h1>Campus life,<br>in one place.</h1><p>UET Lahore · New Campus</p></div><img src="/static/campus.svg" alt=""></aside>
+<section><h2>{{'Create student account' if signup else 'Welcome back'}}</h2>
+<p>{{'Use your university details.' if signup else 'Sign in to UniSphere.'}}</p>
+<form method="post">
+{% if signup %}<label>Full name<input name="full_name" required minlength="2" maxlength="100" autocomplete="name"></label>
+<label>University email<input type="email" name="email" required placeholder="name@{{domain}}" autocomplete="email"></label>
+<label>Roll number<input name="roll_number" required placeholder="2025-CS-560"></label>
+{% else %}<label>Email or roll number<input name="email" required autocomplete="username"></label>{% endif %}
+<label>Password<input name="password" type="password" required minlength="8" maxlength="128" autocomplete="{{'new-password' if signup else 'current-password'}}"></label>
+{% if signup %}<label>Confirm password<input name="confirm" required type="password" autocomplete="new-password"></label>{% endif %}
+<button>{{'Create account' if signup else 'Sign in'}} →</button></form>
+<a href="{{'/login' if signup else '/signup'}}">{{'Back to sign in' if signup else 'Create a student account'}}</a></section></div>{% endblock %}

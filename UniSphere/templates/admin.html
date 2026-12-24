@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% from "macros.html" import societyform %}
+{% block body %}
+{% if section=='overview' %}<h1>Admin dashboard</h1><div class="grid">
+{% for href,n,label in [('queue',queue|length,'Awaiting publication'),('societies',societies|length,'Societies'),('access',roles|length,'Active assignments')] %}<a class="metric" href="/admin/{{href}}"><b>{{n}}</b>{{label}} →</a>{% endfor %}</div>{% endif %}
+{% if section in ['queue','overview'] %}<h2>Event approvals</h2>
+{% for e in queue %}<section class="line"><div><h3>{{e.title}}</h3>{{e.society}} · {{e.starts|date}}</div><a href="/manage/{{e.id}}">Review submission →</a></section>{% else %}<p>No submissions awaiting review.</p>{% endfor %}
+{% elif section=='societies' %}<h1>Manage societies</h1><details class="panel"><summary>Create society</summary>{{societyform(None,True)}}</details>
+{% for s in societies %}<details class="panel"><summary>{{s.name}}</summary>{{societyform(s,True)}}</details>{% endfor %}
+{% else %}<h1>Organizer access</h1>
+{% for s in societies %}<section><h2>{{s.name}}</h2>
+<form class="inline" method="post" action="/access/{{s.id}}"><label>Student email or roll number<input name="identity" required></label><button name="action" value="Find">Find student</button></form>
+{% for r in roles if r.sid==s.id %}<form class="line" method="post" action="/access/{{s.id}}" data-confirm="Revoke access for {{r.name}} ({{r.roll}}) at {{s.name}}?">
+<input type="hidden" name="identity" value="{{r.roll}}"><input type="hidden" name="confirm" value="{{r.id}}"><span>{{r.name}} · {{r.roll}}</span><button class="danger" name="action" value="Revoke">Revoke</button></form>{% else %}<p>No organizers assigned.</p>{% endfor %}</section>
+{% else %}<a href="/admin/societies">Create a society first →</a>{% endfor %}{% endif %}{% endblock %}

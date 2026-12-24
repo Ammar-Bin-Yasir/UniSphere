@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% from "macros.html" import status %}
+{% block body %}{% if e %}<a href="/organizer/{{e.sid}}">← Organizer dashboard</a><h1>{{e.title}} · Participants</h1>
+{% if e.deleted %}{{status('Deleted')}} Read-only history
+{% elif e.status=='Approved' and e.deadline and e.deadline>now and (e.fee or cats|selectattr('fee')|list) %}<a class="btn" href="/cash/{{e.id}}">+ Record cash registration</a>{% endif %}
+<form class="filters">{% if cats %}<label>Category<select name="category"><option value="">All categories</option>{% for c in cats %}<option value="{{c.id}}" {{'selected' if request.args.get('category')==c.id|string}}>{{c.name}}</option>{% endfor %}</select></label>{% endif %}
+<label>Status<select name="status"><option value="">All statuses</option>{% for val in ['Confirmed','Awaiting Verification','Rejected'] %}<option {{'selected' if request.args.get('status')==val}}>{{val}}</option>{% endfor %}</select></label><button>Filter</button></form>
+{% else %}<h1>My registrations</h1><a href="/">Explore upcoming events →</a>{% endif %}
+{% for r in rows %}<section class="line"><div><h3><a href="{{'/review/' if e else '/registrations/'}}{{r.id}}">{{r.name~' · '~r.roll if e else r.title}} →</a></h3>
+{% if r.deleted %}{{status('Deleted')}}{% elif now>=r.starts %}Past · {% endif %}{{r.starts|date}} · {{r.selections or r.society}} · {{r.total|money}}</div>{{status(r.status)}}</section>
+{% else %}<section>No registrations to show.</section>{% endfor %}{% endblock %}
