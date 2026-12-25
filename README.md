@@ -11,7 +11,8 @@ Open the [UniSphere folder](UniSphere/) and follow the [setup guide](UniSphere/R
 ## Semester project
 
 - [Project 1 — Requirements report](UniSphere_Project_Report_Final.pdf)
-- [Project 2 — UML diagrams](UniSphere-All-Project-2-Diagrams.drawio)
+- Project 2 — [PDF report](UniSphere-Project2.pdf) · [Editable Word report](UniSphere-Project2.docx)
+- Project 2 — [Editable UML diagrams](UniSphere-All-Project-2-Diagrams.drawio) · [All 52 PNGs](UniSphere-UML.zip) · [Layered package diagram](Package%20Diagram.png)
 - [Project 4 — Implementation map](UniSphere/IMPLEMENTATION.md)
 - [Project 4 — WinRAR archive](UniSphere_Project_4.rar)
 
